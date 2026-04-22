@@ -35,4 +35,23 @@ public abstract class Cuenta {
     protected void mostrarSaldo() {
         System.out.println("Cuenta [" + numeroCuenta + "] - Saldo actual: $" + saldo);
     }
+
+    public double getSaldo() {
+        if (saldo == 0) {
+            System.out.println("La cuenta [" + numeroCuenta + "] no tiene saldo.");
+        }
+        return saldo;
+    }
+
+    public void setSaldo(double saldo) {
+        if (saldo < 0) {
+            System.out.println("No se puede asignar un saldo negativo.");
+            return;
+        }
+        this.saldo = saldo;
+    }
+
+    public String getNumeroCuenta() {
+        return numeroCuenta;
+    }
 }
