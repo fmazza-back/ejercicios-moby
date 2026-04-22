@@ -51,7 +51,27 @@ public abstract class Cuenta {
         this.saldo = saldo;
     }
 
+    protected void setSaldoInterno(double saldo) {
+        this.saldo = saldo;
+    }
+
     public String getNumeroCuenta() {
         return numeroCuenta;
+    }
+
+    public static void transferir(Cuenta origen, Cuenta destino, double monto) {
+        if (monto <= 0) {
+            System.out.println("El monto de transferencia debe ser mayor a cero.");
+            return;
+        }
+        if (origen.getSaldo() < monto) {
+            System.out.println("Error: saldo insuficiente en la cuenta [" + origen.getNumeroCuenta()
+                    + "] para transferir $" + monto);
+            return;
+        }
+        origen.saldo -= monto;
+        destino.saldo += monto;
+        System.out.println("Transferencia de $" + monto + " realizada desde cuenta ["
+                + origen.getNumeroCuenta() + "] hacia cuenta [" + destino.getNumeroCuenta() + "].");
     }
 }
